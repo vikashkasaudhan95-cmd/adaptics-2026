@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adaptics 2026 — Prototype &amp; Pitch Workspace</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <span class="badge">Adaptics Open Innovation Hackathon · Solo Prototype</span>
+        <h1 id="header-project-title">Adaptics 2026 Prototype</h1>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="export-json-btn" class="btn btn-secondary">Export JSON</button>
+        <button type="button" id="reset-demo-btn" class="btn btn-danger">Reset Demo</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <!-- Left Column: Prototype & Idea Configurator -->
+    <section class="card">
+      <h2>Prototype &amp; Pitch Details</h2>
+      <p class="muted">All changes save automatically in <code>localStorage</code> so your live GitHub Pages demo works offline and without backend dependencies.</p>
+
+      <form id="prototype-form" class="form-stack">
+        <div class="form-row">
+          <label for="participant-name">Participant Name</label>
+          <input type="text" id="participant-name" name="participantName" required />
+        </div>
+
+        <div class="form-row">
+          <label for="project-title">Project Title</label>
+          <input type="text" id="project-title" name="projectTitle" required />
+        </div>
+
+        <div class="form-row two-col">
+          <div>
+            <label for="problem-domain">Problem Domain</label>
+            <select id="problem-domain" name="domain">
+              <option value="Open Innovation">Open Innovation</option>
+              <option value="AI & Productivity">AI &amp; Productivity</option>
+              <option value="Education & Career">Education &amp; Career</option>
+              <option value="Sustainability & Urban">Sustainability &amp; Urban</option>
+              <option value="Digital Safety & Trust">Digital Safety &amp; Trust</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="tech-area">Technology Area</label>
+            <input type="text" id="tech-area" name="techArea" placeholder="e.g., Web, AI, Data, Client-side JS" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="problem-statement">Problem Statement</label>
+          <textarea id="problem-statement" name="problemStatement" rows="3" required></textarea>
+        </div>
+
+        <div class="form-row">
+          <label for="proposed-solution">Proposed Solution &amp; Workflow</label>
+          <textarea id="proposed-solution" name="proposedSolution" rows="3" required></textarea>
+        </div>
+
+        <div class="form-row">
+          <label for="one-liner">One-Sentence Summary (Slide 7)</label>
+          <input type="text" id="one-liner" name="oneLiner" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Prototype State</button>
+      </form>
+
+      <hr class="divider" />
+
+      <h3>Interactive Prototype Modules / Milestones</h3>
+      <form id="module-form" class="module-add-row">
+        <input type="text" id="module-title" placeholder="Add a feature or prototype test item..." required />
+        <select id="module-status" aria-label="Module status">
+          <option value="Ready">Ready</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Planned">Planned</option>
+        </select>
+        <button type="submit" class="btn btn-secondary">Add</button>
+      </form>
+
+      <ul id="module-list" class="module-list" aria-live="polite"></ul>
+    </section>
+
+    <!-- Right Column: Live Judge Preview & Readiness Score -->
+    <aside class="card preview-panel">
+      <div class="preview-header">
+        <h2>Live Evaluator Preview</h2>
+        <span id="readiness-pill" class="status-pill">Readiness: 0%</span>
+      </div>
+
+      <article class="preview-card">
+        <div class="preview-meta">
+          <span id="preview-domain" class="tag">Open Innovation</span>
+          <span id="preview-tech" class="tag tag-outline">Web</span>
+        </div>
+
+        <h3 id="preview-title">Untitled Project</h3>
+        <p class="preview-author">Solo Builder: <strong id="preview-participant">Participant</strong></p>
+        <blockquote id="preview-oneliner" class="quote-box">One-line summary appears here.</blockquote>
+
+        <div class="preview-section">
+          <h4>The Problem</h4>
+          <p id="preview-problem"></p>
+        </div>
+
+        <div class="preview-section">
+          <h4>Proposed Solution</h4>
+          <p id="preview-solution"></p>
+        </div>
+
+        <div class="preview-section">
+          <h4>Prototype Modules</h4>
+          <div id="preview-modules" class="chip-grid"></div>
+        </div>
+      </article>
+
+      <div id="status-banner" class="status-banner" role="status" aria-live="polite"></div>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
